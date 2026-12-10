@@ -17,8 +17,8 @@ little throttle, or no time to arm.
 
 ## Safety
 - One ESC powered and signaled at a time. Knee first (most travel), then hip, then abduction.
-- Pulses (`p`, 300 ms default) go back to stop by themselves. Caps: knee/hip up to 1400 us and
-  3 s, abduction up to 1250 us and 1 s (default pulse 200 ms; `r` on abduction auto-stops after 1 s).
+- Pulses (`p`, 300 ms default) go back to stop by themselves. Caps: all joints up to 1450 us (+450). Time: knee/hip up to
+  3 s, abduction up to 1 s (default pulse 200 ms; `r` on abduction auto-stops after 1 s).
 - Run mode (`r`) holds throttle until you type anything else. Abduction stops by itself after
   1 s and knee after 5 s, but the hip does NOT stop by itself.
 - Leg clamped, joints centered by hand, nothing in the swing path, safety glasses, a hand on
@@ -38,9 +38,9 @@ Unplug the power leads of the hip and abduction ESCs. Only the knee ESC gets pow
 ## Steps
 1. Open `esc_spin_test/esc_spin_test.ino` in the Arduino IDE and upload it (Board: Arduino Uno). Serial Monitor: 115200 baud, Newline.
 2. Type `use k`. Then turn the knee ESC's power ON. Wait for beeps + the arming tune.
-3. Type `p 70` (1070 us; stock SimonK does nothing at or below 1060 us). Watch the knee.
-   Nothing? `p 80`, `p 90` ... (+10 each time). Stop at the first value that moves it.
-4. If it moves too far, shorten the pulse (e.g. `p 90 150`). If it only twitches, lengthen it (e.g. `p 90 500`).
+3. Type `p 100` (1100 us; stock SimonK does nothing at or below 1060 us). Watch the knee.
+   Nothing? `p 125`, `p 150` ... (+25 each time, up to `p 450`). Or try `r` the same way. Stop at the first value that moves it.
+4. If it moves too far, shorten the pulse (e.g. `p 150 150`). If it only twitches, lengthen it (e.g. `p 150 500`).
 5. Write down the results. Power OFF, re-center the knee by hand.
 6. Hip: plug in the hip ESC power, `use h`, repeat 2-5. Then abduction: `use a`.
 

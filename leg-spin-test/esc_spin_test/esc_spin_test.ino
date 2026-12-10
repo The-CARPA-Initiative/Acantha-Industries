@@ -4,7 +4,7 @@ const uint8_t PIN[3] = {10, 9, 6};
 const char KEY[3] = {'a', 'h', 'k'};
 const char *NAME[3] = {"ABDUCTION (pin 10)", "HIP (pin 9)", "KNEE (pin 6)"};
 
-const int MAX_OFFSET_US[3] = {250, 400, 400};
+const int MAX_OFFSET_US[3] = {450, 450, 450};
 const int MAX_PULSE_MS[3] = {1000, 3000, 3000};
 const int DEFAULT_PULSE_MS[3] = {200, 300, 300};
 const int RUN_LIMIT_MS[3] = {1000, 0, 5000};
@@ -134,7 +134,7 @@ void setup() {
   for (uint8_t j = 0; j < 3; j++) noSignal(PIN[j]);
   Serial.begin(115200);
   Serial.println(F("\nBagheera ESC spin test. No signal on any pin."));
-  Serial.println(F("Next: type  use k  (knee first). Then pulses from about  p 70  upward."));
+  Serial.println(F("Next: type  use k  (knee first). Then pulses from about  p 100  upward."));
 }
 
 void loop() {
